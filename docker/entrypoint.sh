@@ -3,6 +3,15 @@
 # Stop on errors and undefined variables so failed initialization is visible.
 set -eu
 
+# Map the linked Render MySQL group's application password to Laravel's
+# expected variable, then remove MySQL bootstrap secrets before child processes
+# (including PHP-FPM) inherit the environment.
+if [ -n "${MYSQL_PASSWORD:-}" ]; then
+    DB_PASSWORD="$MYSQL_PASSWORD"
+    export DB_PASSWORD
+fi
+unset MYSQL_PASSWORD MYSQL_ROOT_PASSWORD MYSQL_USER MYSQL_DATABASE
+
 # Run all Laravel commands from the project root.
 cd /var/www/html
 
