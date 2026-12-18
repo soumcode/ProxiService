@@ -26,7 +26,8 @@ return new class extends Migration
             $table->timestamp('accepted_at')->nullable();
             $table->timestamps();
             $table->unique(['service_request_id', 'provider_profile_id'], 'urgent_match_unique');
-            $table->index(['provider_profile_id', 'notified_at']);
+            // Explicit name: the generated one is 68 characters, over MySQL's 64 limit
+            $table->index(['provider_profile_id', 'notified_at'], 'urgent_match_provider_notified_index');
         });
     }
 
